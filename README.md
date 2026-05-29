@@ -33,3 +33,7 @@ Skills in this library follow these conventions:
 - **Live research over recall.** Where rules or figures may change (tax law, API behavior, regulatory limits), skills instruct Claude to fetch current authoritative sources rather than rely on training-data memory.
 - **Open questions are logged, never guessed.** Any unknown that would materially affect the output is written to a named log file and surfaced to the user before proceeding.
 - **Annual or periodic review.** Each skill includes a maintenance section noting what should be verified before reuse in a new period or context.
+
+## Credits
+
+- The US tax preparation skill is copied from https://www.linkedin.com/pulse/yes-i-did-my-10000-taxes-20-ai-michael-todasco-zvqrc/ with a few revisions.
