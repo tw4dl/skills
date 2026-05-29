@@ -1,7 +1,7 @@
 ---
 name: us-tax-preparation
 description: "Use this skill whenever beginning or resuming a multi-session US individual income tax preparation project. Triggers include: any mention of preparing a Form 1040, filing a US tax return, tax preparation project, or phrases like 'start my taxes', 'let's work on my return', or 'continue from last session'. Also use when comparing a prepared return to a self-calculated one, or when performing tax variance analysis. Do NOT use for simple one-off tax questions, estimated payment calculations, or payroll tax questions unrelated to an individual return."
-license: Private
+license: MIT
 ---
 
 # US Individual Income Tax Preparation — Multi-Session Skill
