@@ -114,6 +114,21 @@ Scan all current-year documents in the project. Create `DOCUMENT_INVENTORY.md` w
 
 Cross-reference against the prior year return to flag any expected documents that appear to be missing. If a payer appeared on last year's return and no document has been received this year, flag it explicitly.
 
+### Consolidated brokerage 1099-B extraction
+
+For every consolidated brokerage 1099 with Form 1099-B activity, do not collapse sales into one net proceeds, basis, or gain/loss figure. Extract each Form 8949 bucket separately:
+
+| Bucket | Character |
+|---|---|
+| Box A | Short-term transactions with basis reported to the IRS |
+| Box B | Short-term transactions with basis not reported to the IRS |
+| Box C | Short-term transactions not reported on Form 1099-B |
+| Box D | Long-term transactions with basis reported to the IRS |
+| Box E | Long-term transactions with basis not reported to the IRS |
+| Box F | Long-term transactions not reported on Form 1099-B |
+
+For each bucket, capture proceeds, cost or other basis, wash-sale loss disallowed, market discount, accrued interest, all Form 8949 adjustment codes and amounts, federal withholding, state withholding, and the adjusted realized gain/loss. If the statement reports both summary totals and detailed lots, preserve the statement's bucket totals as controls and note whether detailed lot entry or statement attachment is required.
+
 ---
 
 ## Step 4 — Gap & Checklist Report
@@ -191,6 +206,8 @@ Example mappings:
 | 1099-NEC | Schedule C → Form 1040 Schedule 1 |
 | Mortgage statement (1098) | Schedule A |
 | Foreign tax paid | Form 1116 |
+
+For every 1099-B source, map each Form 8949 bucket separately instead of mapping the consolidated statement only once. A single brokerage statement may feed multiple Form 8949 pages or tax-software stock-sale sections if it has multiple covered/noncovered or short-term/long-term buckets.
 
 Every document in the inventory must have at least one form mapping. Flag any document whose classification is uncertain in `OPEN_QUESTIONS.md`.
 
@@ -274,6 +291,22 @@ Using all gathered documents, questionnaire responses, the tax law reference, an
 
 Every number must be traceable to a named source document or a named line in `TAX_LAW_REFERENCE_[YEAR].md`. Do not enter any figure that cannot be sourced.
 
+### Brokerage 1099-B calculation controls
+
+For each 1099-B bucket, calculate and document:
+
+`gain/loss = proceeds - cost or other basis + positive wash-sale disallowed loss + other Form 8949 adjustments`
+
+Wash sales must be treated as Form 8949 adjustment code `W`: enter the nondeductible wash-sale loss as a positive adjustment amount. Do not assume the brokerage's realized gain/loss total alone is the tax-software entry value.
+
+Before using Schedule D totals, reconcile:
+
+- Sum of bucket proceeds to the consolidated 1099-B proceeds total
+- Sum of bucket basis to the consolidated 1099-B basis total
+- Sum of wash-sale adjustments to the consolidated 1099-B wash-sale total
+- Bucket gain/loss totals to Form 8949 and Schedule D short-term and long-term lines
+- Tax software imported or entered bucket totals to the source statement
+
 ---
 
 ## Step 10 — Error Check & Variance Analysis
@@ -286,6 +319,9 @@ After the first calculation pass, write `ERROR_CHECK_LOG.md`:
 - Verify that every deduction is within its legal limit
 - Verify mathematical accuracy of all totals and subtotals
 - List every assumption made during calculation and assign a confidence rating to each
+- For every 1099-B source, verify that all Form 8949 buckets present in the source statement are present in the workbook and tax software. Check Box A, Box B, Box C, Box D, Box E, and Box F separately.
+- Reconcile wash-sale loss disallowed amounts to Form 8949 adjustment code `W` and confirm the positive adjustment is included before accepting Schedule D totals.
+- Do not classify a capital gain variance as rounding until missing 1099-B buckets, noncovered basis buckets, wash sales, market discount, accrued interest, and other Form 8949 adjustments have been ruled out.
 
 **Recalculate any section where an error or unresolved assumption is flagged. Repeat until the error check log shows zero unresolved flags before proceeding.**
 
